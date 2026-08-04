@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevation Market</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/869/869636.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --orange: #ff6b00;
+            --orange-hover: #e05e00;
+            --blue: #0056b3;
+            --blue-hover: #004085;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --danger: #dc3545;
+            --success: #28a745;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+            background-color: var(--card-bg);
+            border-bottom: 3px solid var(--orange);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-circle-container {
+            width: 45px;
+            height: 45px;
+            background-color: #ffffff;
+            border: 2px solid var(--orange);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-circle-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo h1 { font-size: 22px; color: var(--blue); cursor: pointer; }
+        .logo span { color: var(--orange); }
+
+        .main-nav { display: flex; align-items: center; gap: 10px; }
+        .btn-nav {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-nav:hover { background: #e9ecef; }
+
+        .hidden { display: none !important; }
+
+        .btn-orange {
+            background-color: var(--orange);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-orange:hover { background-color: var(--orange-hover); }
+
+        .btn-blue {
+            background-color: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-blue:hover { background-color: var(--blue-hover); }
+
+        .btn-success {
+            background-color: var(--success);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-block { width: 100%; margin-top: 10px; }
+
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+            min-height: 85vh;
+        }
+
+        .search-filter-container {
+            background: #fff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .search-bar-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .search-bar-wrapper input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .filter-toggle-btn {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            color: var(--blue);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .filter-toggle-btn:hover { background: #e9ecef; }
+
+        .filter-row {
+            display: none;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        .filter-row.show {
+            display: flex;
+        }
+        .filter-row select {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #fff;
+            font-size: 13px;
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: 0.3s;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #fff;
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--orange);
+            color: white;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .favorite-icon-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            color: #666;
+            font-size: 16px;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .favorite-icon-btn:hover { background: #fff; color: var(--danger); }
+        .favorite-icon-btn.active { color: var(--danger); background: #fff; }
+
+        .product-info { padding: 15px; }
+        .product-info h3 { font-size: 18px; margin-bottom: 5px; color: var(--blue); }
+        .price { color: var(--orange); font-size: 20px; font-weight: bold; margin-bottom: 8px; }
+        .condition, .address-tag, .dept-tag { font-size: 11px; background: #e9ecef; color: #495057; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; margin-right: 5px; }
+
+        /* MODAL ALERT MET NAN MITAN EKRAN AN */
+        .modal-alert {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .alert-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            border-top: 6px solid var(--orange);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 8px;
+            border-top: 4px solid var(--orange);
+            position: relative;
+        }
+
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: var(--orange); }
+
+        .chat-top-bar { margin-bottom: 15px; }
+        .chat-container {
+            display: flex;
+            height: 70vh;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .contacts-sidebar {
+            width: 35%;
+            border-right: 1px solid var(--border-color);
+            background: #fafbfc;
+            overflow-y: auto;
+        }
+        .contacts-sidebar h3 { padding: 15px; border-bottom: 1px solid var(--border-color); color: var(--blue); font-size: 16px; }
+        .contact-item { padding: 12px 15px; border-bottom: 1px solid #eee; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .contact-item:hover, .contact-item.active { background: #e2eef8; }
+        
+        .badge-unread-count {
+            background: var(--orange);
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .chat-box-area { width: 65%; display: flex; flex-direction: column; }
+        .chat-header { padding: 15px; background: #fafbfc; border-bottom: 1px solid var(--border-color); font-weight: bold; color: var(--blue); display: flex; align-items: center; justify-content: space-between; }
+        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #fff; scroll-behavior: smooth; }
+        .message { max-width: 70%; padding: 10px 14px; border-radius: 8px; font-size: 14px; position: relative; word-break: break-word; }
+        .message.sent { background: #e2eef8; color: #004085; align-self: flex-end; }
+        .message.received { background: #f1f3f5; color: #212529; align-self: flex-start; }
+        .delete-msg-btn { font-size: 10px; margin-left: 10px; cursor: pointer; opacity: 0.7; }
+        .chat-input-area { display: flex; padding: 12px; background: #fafbfc; border-top: 1px solid var(--border-color); gap: 10px; align-items: center; }
+        .chat-input-area textarea { flex: 1; background: #fff; border: 1px solid var(--border-color); color: var(--text-main); padding: 10px; border-radius: 6px; resize: none; height: 45px; }
+
+        .dashboard-container { background: #fff; padding: 25px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .user-info-box { background: #f8f9fa; padding: 15px; border-radius: 6px; border-left: 4px solid var(--blue); margin-bottom: 20px; }
+
+        .form-card {
+            max-width: 500px;
+            margin: auto;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 14px; }
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+        }
+        
+        .product-catalog-view {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .main-img-preview {
+            width: 100%;
+            height: 320px;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main-img-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .catalog-thumbnails {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .catalog-thumbnails img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            transition: 0.2s;
+            background: #fff;
+        }
+        .catalog-thumbnails img:hover {
+            border-color: var(--orange);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; flex-direction: column; gap: 10px; }
+            .header-left { width: 100%; justify-content: space-between; }
+            .main-nav { width: 100%; justify-content: center; }
+            .nav-actions { width: 100%; display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
+            .feed-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .feed-header button { width: 100%; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); }
+            .chat-container { height: 75vh; flex-direction: column; }
+            .contacts-sidebar { width: 100%; height: 35%; border-right: none; border-bottom: 1px solid var(--border-color); }
+            .chat-box-area { width: 100%; height: 65%; }
+            .dashboard-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .dashboard-header button { width: 100%; }
+            .modal-content { width: 95%; margin: 10% auto; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-circle-container" onclick="retourAccueil()" title="Logo">
+                <img src="" alt="Logo" id="headerLogoImg" style="display:none;">
+                <i class="fa fa-shopping-bag" style="color:var(--orange); font-size:20px;"></i>
+            </div>
+            <div class="logo" onclick="retourAccueil()">
+                <h1>Elevation <span>Market</span></h1>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <button onclick="retourAccueil()" class="btn-nav"><i class="fa fa-home"></i> Accueil</button>
+        </nav>
+        <div class="nav-actions" id="navActions"></div>
+    </header>
+
+    <!-- NOTIFIKASYON K AP PARET EGZAKTÈMAN NAN MITAN EKRAN AN -->
+    <div id="customAlertModal" class="modal-alert">
+        <div class="alert-box">
+            <i class="fa fa-check-circle" style="color:var(--orange); font-size:45px; margin-bottom:12px;"></i>
+            <h3 id="alertTitle" style="color:var(--blue); margin-bottom:8px;">Notification</h3>
+            <p id="alertMessage" style="color:var(--text-main); font-size:14px; line-height:1.4;">Message...</p>
+            <button onclick="fermerCustomAlert()" class="btn-orange" style="margin-top:20px; width:100%; padding:12px; font-size:15px;">OK</button>
+        </div>
+    </div>
+
+    <main>
+        <section id="feedSection" class="active-section">
+            
+            <div class="search-filter-container">
+                <div class="search-bar-wrapper">
+                    <input type="text" id="searchInput" placeholder="Rechercher un produit (Ex: Téléphone, Chaussures...)" oninput="analizeRechèchAkFiltre()">
+                    <button class="filter-toggle-btn" onclick="basculerFiltres()"><i class="fa fa-filter"></i> Filtres</button>
+                    <button class="btn-orange" onclick="analizeRechèchAkFiltre()"><i class="fa fa-search"></i> Rechercher</button>
+                </div>
+                <div class="filter-row" id="filterRow">
+                    <select id="filterDepartment" onchange="analizeRechèchAkFiltre()">
+                        <option value="">Tous les départements / zones</option>
+                        <option value="Artibonite">Artibonite</option>
+                        <option value="Centre">Centre</option>
+                        <option value="Grand'Anse">Grand'Anse</option>
+                        <option value="Nippes">Nippes</option>
+                        <option value="Nord">Nord</option>
+                        <option value="Nord-Est">Nord-Est</option>
+                        <option value="Nord-Ouest">Nord-Ouest</option>
+                        <option value="Ouest">Ouest</option>
+                        <option value="Sud">Sud</option>
+                        <option value="Sud-Est">Sud-Est</option>
+                        <option value="À l'étranger">À l'étranger</option>
+                    </select>
+                    <select id="filterCondition" onchange="analizeRechèchAkFiltre()">
+                        <option value="">État du produit (Tous)</option>
+                        <option value="Neuf">Neuf</option>
+                        <option value="Utilisé">Utilisé</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="feed-header">
+                <h2>Produits sur le Marché</h2>
+                <button onclick="verifierEtAfficherPostForm()" class="btn-orange"><i class="fa fa-plus"></i> Publier un Produit</button>
+            </div>
+            <div id="productsGrid" class="products-grid"></div>
+        </section>
+
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="fermerModalProduit()">&times;</span>
+                <div id="modalProductDetails"></div>
+            </div>
+        </div>
+
+        <!-- Fòm Boost Mizajou -->
+        <div id="boostModal" class="modal">
+            <div class="modal-content" style="max-width:500px;">
+                <span class="close" onclick="fermerModalBoost()">&times;</span>
+                <h2 style="color:var(--orange); margin-bottom:15px;"><i class="fa fa-bolt"></i> Booster Votre Produit</h2>
+                <form id="boostForm" onsubmit="soumettreBoostForm(event)">
+                    <input type="hidden" id="boostProductId">
+                    <div class="input-group">
+                        <label>Nom Complet</label>
+                        <input type="text" id="boostNomComplet" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Votre E-mail</label>
+                        <input type="email" id="boostEmail" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Nombre de Jours</label>
+                        <input type="number" id="boostJour" min="1" value="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Montant en Goudes (GDS) / Investir</label>
+                        <input type="number" id="boostGoudsInput" min="50" value="250" oninput="calculerPorteeAutomatique()" required>
+                        <small id="boostEstimationResult" style="color:var(--blue); font-weight:bold; display:block; margin-top:5px;">Pour 250 GDS -> Investissement publicitaire</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Département (Zone ciblée)</label>
+                        <select id="boostDepartment" required>
+                            <option value="Artibonite">Artibonite</option>
+                            <option value="Centre">Centre</option>
+                            <option value="Grand'Anse">Grand'Anse</option>
+                            <option value="Nippes">Nippes</option>
+                            <option value="Nord">Nord</option>
+                            <option value="Nord-Est">Nord-Est</option>
+                            <option value="Nord-Ouest">Nord-Ouest</option>
+                            <option value="Ouest" selected>Ouest</option>
+                            <option value="Sud">Sud</option>
+                            <option value="Sud-Est">Sud-Est</option>
+                            <option value="À l'étranger">À l'étranger</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="background:#f8f9fa; padding:12px; border-radius:6px; border:1px solid var(--border-color);">
+                        <label style="font-weight:bold; color:var(--text-main); margin-bottom:8px;">Moyen de Paiement Mobile :</label>
+                        <p style="font-size:13px; margin-bottom:5px;"><i class="fa fa-mobile-alt" style="color:var(--orange);"></i> <b>MonCash :</b> +509 38629690</p>
+                        <p style="font-size:13px;"><i class="fa fa-mobile-alt" style="color:var(--blue);"></i> <b>Natcash :</b> +509 3202-2059</p>
+                    </div>
+                    <div class="input-group">
+                        <label>ID de Transaction (Référence)</label>
+                        <input type="text" id="boostRef" placeholder="Entrez le code de transaction" required>
+                    </div>
+                    <button type="submit" class="btn-orange btn-block">Valider le Boost</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Fòm Prolongation Boost -->
+        <div id="extendBoostModal" class="modal">
+            <div class="modal-content" style="max-width:450px;">
+                <span class="close" onclick="fermerModalProlonger()">&times;</span>
+                <h2 style="color:var(--blue); margin-bottom:15px;"><i class="fa fa-clock"></i> Prolonger le Boost</h2>
+                <form id="extendForm" onsubmit="soumettreProlongerBoost(event)">
+                    <input type="hidden" id="extendProductId">
+                    <div class="input-group">
+                        <label>Nouveau nombre de jours à ajouter</label>
+                        <input type="number" id="extendDays" min="1" value="5" required>
+                    </div>
+                    <div class="input-group" style="background:#f8f9fa; padding:12px; border-radius:6px; border:1px solid var(--border-color);">
+                        <p style="font-size:13px; margin-bottom:5px;"><b>MonCash :</b> +509 38629690</p>
+                        <p style="font-size:13px;"><b>Natcash :</b> +509 3202-2059</p>
+                    </div>
+                    <div class="input-group">
+                        <label>Nouvelle ID de Transaction</label>
+                        <input type="text" id="extendRef" placeholder="Code de transaction de prolongation" required>
+                    </div>
+                    <button type="submit" class="btn-blue btn-block">Valider la Prolongation</button>
+                </form>
+            </div>
+        </div>
+
+        <section id="chatSection" class="section hidden">
+            <div class="chat-top-bar">
+                <button onclick="retourAccueil()" class="btn-blue"><i class="fa fa-arrow-left"></i> Retour à l'Accueil</button>
+            </div>
+            <div class="chat-container">
+                <div class="contacts-sidebar">
+                    <h3><i class="fa fa-comments"></i> Messages</h3>
+                    <div id="contactsList"></div>
+                </div>
+                <div class="chat-box-area">
+                    <div id="chatHeader" class="chat-header">Sélectionnez une conversation</div>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-area" id="chatInputArea" style="display:none;">
+                        <input type="file" id="chatImageInput" accept="image/*" style="display:none" onchange="envoyerImageChat(this)">
+                        <button type="button" onclick="document.getElementById('chatImageInput').click()" class="btn-secondary" style="padding:10px;"><i class="fa fa-image"></i></button>
+                        
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <button type="button" id="recordVoiceBtn" onclick="toggleVoiceRecording()" class="btn-secondary" style="padding:10px;"><i class="fa fa-microphone"></i></button>
+                            <span id="voiceCountdown" style="font-size:12px; font-weight:bold; color:var(--danger); display:none;">01:00</span>
+                        </div>
+                        
+                        <textarea id="messageInput" placeholder="Écrivez votre message..."></textarea>
+                        <button onclick="envoyerMessage()" class="btn-orange"><i class="fa fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profileSection" class="section hidden">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2>Tableau de Bord</h2>
+                    <button onclick="verifierEtAfficherPostForm()" class="btn-orange"><i class="fa fa-plus"></i> Ajouter un Produit</button>
+                </div>
+                <div id="userInfoBox" class="user-info-box"></div>
+                
+                <!-- Espas pou Kenbe Favoris Yo -->
+                <h3 style="margin: 20px 0 10px 0; color:var(--orange);"><i class="fa fa-heart"></i> Mes Produits Favoris</h3>
+                <div id="myFavoritesGrid" class="products-grid" style="margin-bottom:30px;"></div>
+
+                <h3 style="margin: 20px 0 10px 0; color:var(--blue);">Mes Produits Publiés</h3>
+                <div id="myProductsGrid" class="products-grid" style="margin-bottom:30px;"></div>
+
+                <h3 style="margin: 20px 0 10px 0; color:var(--blue);">Voir Suivi Colis</h3>
+                <div id="myPurchasesList" style="background:#fff; padding:15px; border-radius:8px; border:1px solid var(--border-color); margin-bottom:30px;"></div>
+            </div>
+        </section>
+
+        <section id="postSection" class="section hidden">
+            <div class="form-card">
+                <h2 id="formPostTitle">Publier ou Modifier un Produit</h2>
+                <form id="productForm" onsubmit="soumettreProduit(event)">
+                    <input type="hidden" id="editProductId">
+                    <div class="input-group">
+                        <label>Nom du Produit</label>
+                        <input type="text" id="prodName" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Prix exact du produit (Garanti sans modification automatique)</label>
+                        <input type="number" step="any" id="prodPrice" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Condition</label>
+                        <select id="prodCondition">
+                            <option value="Neuf">Neuf</option>
+                            <option value="Utilisé">Utilisé</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Adresse / Lieu</label>
+                        <input type="text" id="prodAddress" placeholder="Ex: Delmas 33, Port-au-Prince" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Département / Région</label>
+                        <select id="prodDepartment">
+                            <option value="Artibonite">Artibonite</option>
+                            <option value="Centre">Centre</option>
+                            <option value="Grand'Anse">Grand'Anse</option>
+                            <option value="Nippes">Nippes</option>
+                            <option value="Nord">Nord</option>
+                            <option value="Nord-Est">Nord-Est</option>
+                            <option value="Nord-Ouest">Nord-Ouest</option>
+                            <option value="Ouest" selected>Ouest</option>
+                            <option value="Sud">Sud</option>
+                            <option value="Sud-Est">Sud-Est</option>
+                            <option value="À l'étranger">À l'étranger</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea id="prodDesc" rows="4" required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Image Principale (Obligatoire)</label>
+                        <input type="file" id="prodMainImgFile" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label>Images Supplémentaires (Catalogue - Max 4 photos suplémentaires, total 5 max)</label>
+                        <input type="file" id="prodExtraImgFiles" accept="image/*" multiple>
+                    </div>
+                    <button type="submit" id="submitProductBtn" class="btn-orange btn-block">Publier le Produit</button>
+                    <button type="button" onclick="retourAccueil()" class="btn-secondary btn-block">Annuler</button>
+                </form>
+            </div>
+        </section>
+
+        <div id="authModal" class="modal">
+            <div class="modal-content auth-card" style="max-width:450px;">
+                <span class="close" onclick="fermerModalConnexion()">&times;</span>
+                
+                <div id="loginRegisterContainer">
+                    <h2 id="authTitle">Connexion sur Elevation Market</h2>
+                    <form id="authForm" onsubmit="gererConnexion(event)">
+                        <div class="input-group" id="nameGroup" style="display:none;">
+                            <label>Nom Complet</label>
+                            <input type="text" id="authName">
+                        </div>
+                        <div class="input-group">
+                            <label>E-mail</label>
+                            <input type="email" id="authEmail" required>
+                        </div>
+                        <div class="input-group" id="deptGroup" style="display:none;">
+                            <label>Votre Région / Département</label>
+                            <select id="authDepartment">
+                                <option value="Artibonite">Artibonite</option>
+                                <option value="Centre">Centre</option>
+                                <option value="Grand'Anse">Grand'Anse</option>
+                                <option value="Nippes">Nippes</option>
+                                <option value="Nord">Nord</option>
+                                <option value="Nord-Est">Nord-Est</option>
+                                <option value="Nord-Ouest">Nord-Ouest</option>
+                                <option value="Ouest" selected>Ouest</option>
+                                <option value="Sud">Sud</option>
+                                <option value="Sud-Est">Sud-Est</option>
+                                <option value="À l'étranger">À l'étranger</option>
+                            </select>
+                        </div>
+                        <div class="input-group" id="passwordGroupContainer">
+                            <label>Mot de Passe (Min. 6 caractères, 1 majuscule, 1 chiffre)</label>
+                            <input type="password" id="authPassword" required>
+                        </div>
+                        <div class="input-group" id="confirmPasswordGroup" style="display:none;">
+                            <label>Confirmer le Mot de Passe</label>
+                            <input type="password" id="authConfirmPassword">
+                        </div>
+                        
+                        <div id="forgotPasswordLinkBox" style="margin-bottom:15px; text-align:right;">
+                            <span onclick="basculerVersOubliModal()" style="font-size:13px; color:var(--orange); cursor:pointer; text-decoration:underline;">Mot de passe oublié ?</span>
+                        </div>
+
+                        <button type="submit" id="authSubmitBtn" class="btn-orange btn-block">Se Connecter</button>
+                        <p class="switch-auth" onclick="changerFormAuth()" style="margin-top:15px; cursor:pointer; color:var(--blue); text-align:center;"><span id="switchAuthText">Pas de compte ? Créer un compte</span></p>
+                    </form>
+                </div>
+
+                <div id="forgotPasswordContainer" class="hidden">
+                    <h2 style="color:var(--orange); margin-bottom:10px;"><i class="fa fa-key"></i> Récupérer le Mot de Passe</h2>
+                    <p style="font-size:13px; color:var(--text-muted); margin-bottom:15px;">Entrez votre nom, votre e-mail et 3 choses que vous vous rappelez de votre mot de passe.</p>
+                    
+                    <div class="input-group">
+                        <label>Nom Complet (tel qu'écrit à l'inscription)</label>
+                        <input type="text" id="forgotNameInput" placeholder="Votre Nom" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Votre E-mail</label>
+                        <input type="email" id="forgotEmailInput" placeholder="votremail@gmail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>3 Choses dont vous vous souvenez du mot de passe</label>
+                        <textarea id="forgotMemoryInput" placeholder="Ex: Contient mon chiffre fétiche, commence par une lettre..." rows="3" required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Nouveau Mot de Passe (Min. 6 car., 1 majuscule, 1 chiffre)</label>
+                        <input type="password" id="newPasswordInput" placeholder="Nouveau mot de passe" required>
+                    </div>
+                    <button onclick="soumettreRecuperationMotDePasse()" class="btn-orange btn-block">Changer le Mot de Passe</button>
+                    <p onclick="retounenNanKoneksyon()" style="margin-top:15px; cursor:pointer; color:var(--blue); text-align:center; font-size:13px;"><i class="fa fa-arrow-left"></i> Retour à la Connexion</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const GOOGLE_SHEET_BOOST_URL = "https://script.google.com/macros/s/AKfycb-SJYJTmVYDwUI8WF1R_1lDnRI-5paXqp6kkJk3gLCa25WdElo6XceYmB0Dgo3p80J3A/exec";
+        const GOOGLE_SHEET_WEB_URL = "https://script.google.com/macros/s/AKfycbznmG9p-yupTsBlBGK31z4ha9bKX0q3Ax4vg9RO11jnMq6CfqoQj57VJ6rIZMJ7nwPNjw/exec";
+
+        let utilisateurConnecte = JSON.parse(localStorage.getItem('elevation_user')) || null;
+        let produits = JSON.parse(localStorage.getItem('elevation_products')) || [];
+        let messages = JSON.parse(localStorage.getItem('elevation_messages')) || [];
+        let toutUtilisateursDb = JSON.parse(localStorage.getItem('elevation_users_db')) || [
+            { id: "usr_admin", email: "admin@elevation.com", password: "Admin1", name: "Administrateur Principal", department: "Ouest", status: "actif", role: "admin", lastLogin: new Date().toLocaleString() }
+        ];
+        let commandes = JSON.parse(localStorage.getItem('elevation_purchases')) || [];
+        let deletedMessageIds = JSON.parse(localStorage.getItem('elevation_deleted_msgs')) || [];
+        let favorisIds = JSON.parse(localStorage.getItem('elevation_favorites')) || [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            verifierStatusEtExpirationBoosts();
+            chargerDonneesDepuisGoogleSheetsSilencieusement();
+            mettreAJouNav();
+            analizeRechèchAkFiltre();
+
+            setInterval(() => {
+                if (document.getElementById("chatSection") && !document.getElementById("chatSection").classList.contains("hidden")) {
+                    chargerMessagesSilencieusement(true);
+                }
+            }, 3000);
+        });
+
+        function basculerFiltres() {
+            const filterRow = document.getElementById("filterRow");
+            filterRow.classList.toggle("show");
+        }
+
+        function chargerDonneesDepuisGoogleSheetsSilencieusement() {
+            if (GOOGLE_SHEET_WEB_URL === "") return;
+            
+            fetch(`${GOOGLE_SHEET_WEB_URL}?action=get_products`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && Array.isArray(data.products) && data.products.length > 0) {
+                        produits = data.products;
+                        localStorage.setItem('elevation_products', JSON.stringify(produits));
+                        if (document.getElementById("feedSection") && !document.getElementById("feedSection").classList.contains("hidden")) {
+                            analizeRechèchAkFiltre();
+                        }
+                    }
+                })
+                .catch(err => console.log(err));
+
+            fetch(`${GOOGLE_SHEET_WEB_URL}?action=get_users`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && Array.isArray(data.users) && data.users.length > 0) {
+                        toutUtilisateursDb = data.users;
+                        localStorage.setItem('elevation_users_db', JSON.stringify(toutUtilisateursDb));
+                    }
+                })
+                .catch(err => console.log(err));
+
+            chargerMessagesSilencieusement(false);
+        }
+
+        function chargerMessagesSilencieusement(isBackgroundUpdate = false) {
+            if (GOOGLE_SHEET_WEB_URL === "") return;
+            fetch(`${GOOGLE_SHEET_WEB_URL}?action=get_messages`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && Array.isArray(data.messages)) {
+                        messages = data.messages;
+                        localStorage.setItem('elevation_messages', JSON.stringify(messages));
+                        
+                        if (document.getElementById("chatSection") && !document.getElementById("chatSection").classList.contains("hidden")) {
+                            afficherListeContacts();
+                            if (contactActuel) {
+                                afficherMessages(isBackgroundUpdate);
+                            }
+                        }
+                        mettreAJouNav();
+                    }
+                })
+                .catch(err => console.log(err));
+        }
+
+        function verifierStatusEtExpirationBoosts() {
+            let maintenant = new Date().getTime();
+            let modifie = false;
+            produits.forEach(p => {
+                if (p.boosted && p.boostExpireAt) {
+                    if (maintenant > p.boostExpireAt) {
+                        p.boosted = false;
+                        p.boostExpireAt = null;
+                        p.boostStatus = "fini";
+                        modifie = true;
+                    }
+                }
+            });
+            if (modifie) {
+                localStorage.setItem('elevation_products', JSON.stringify(produits));
+            }
+        }
+
+        function mettreAJouNav() {
+            const navActions = document.getElementById("navActions");
+            let totalNonLuGlobal = 0;
+            if (utilisateurConnecte) {
+                totalNonLuGlobal = messages.filter(m => m.to === utilisateurConnecte.email && !m.read && !deletedMessageIds.includes(m.id || (m.from+m.to+m.time+m.text))).length;
+            }
+
+            if (utilisateurConnecte) {
+                navActions.innerHTML = `
+                    <button onclick="ouvrirBoiteMessages()" class="btn-blue" style="position:relative;">
+                        <i class="fa fa-envelope"></i> Messages
+                        ${totalNonLuGlobal > 0 ? `<span style="background:var(--orange); color:white; font-size:10px; padding:2px 6px; border-radius:10px; position:absolute; top:-5px; right:-5px; font-weight:bold;">${totalNonLuGlobal}</span>` : ''}
+                    </button>
+                    <button onclick="ouvrirProfil()" class="btn-secondary" style="margin-left:5px;"><i class="fa fa-user-circle"></i> Tableau de bord</button>
+                    <button onclick="deconnecter()" class="btn-secondary" style="background-color:var(--danger); margin-left:5px;">Déconnexion</button>
+                `;
+            } else {
+                navActions.innerHTML = `<button onclick="ouvrirModalConnexion()" class="btn-orange">Connexion / Inscription</button>`;
+            }
+        }
+
+        function getSellerName(sellerEmail) {
+            let u = toutUtilisateursDb.find(item => item.email.toLowerCase() === sellerEmail.toLowerCase());
+            return u ? u.name : sellerEmail.split('@')[0];
+        }
+
+        function basculerFavori(event, pId) {
+            event.stopPropagation();
+            let index = favorisIds.indexOf(pId);
+            if (index > -1) {
+                favorisIds.splice(index, 1);
+            } else {
+                favorisIds.push(pId);
+            }
+            localStorage.setItem('elevation_favorites', JSON.stringify(favorisIds));
+            analizeRechèchAkFiltre();
+            if (!document.getElementById("profileSection").classList.contains("hidden")) {
+                ouvrirProfil();
+            }
+        }
+
+        function afficherProduits(listeAffiche = null) {
+            const grid = document.getElementById("productsGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+            
+            let sourceProduits = listeAffiche ? [...listeAffiche] : produits.filter(p => !p.sold);
+
+            if (sourceProduits.length === 0) {
+                grid.innerHTML = `<p style="color:#666; grid-column: 1/-1; text-align:center;">Aucun produit disponible pour le moment.</p>`;
+                return;
+            }
+
+            sourceProduits.sort((a, b) => {
+                let aBoost = a.boosted ? 1 : 0;
+                let bBoost = b.boosted ? 1 : 0;
+                if (aBoost !== bBoost) return bBoost - aBoost;
+                return 0.5 - Math.random();
+            });
+
+            sourceProduits.forEach(p => {
+                let sellerDisplayName = getSellerName(p.seller);
+                // Pri a retounen egzakteman san okenn modifikasyon otomatik sou sit la
+                let displayPrice = (typeof p.price === 'number') ? p.price : parseFloat(p.price) || p.price;
+                let isFav = favorisIds.includes(p.id);
+
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <button class="favorite-icon-btn ${isFav ? 'active' : ''}" onclick="basculerFavori(event, ${p.id})" title="Favoris">
+                            <i class="${isFav ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"></i>
+                        </button>
+                        ${p.boosted ? `<span class="badge-tag"><i class="fa fa-bolt"></i> Sponsorisé</span>` : ''}
+                        <img src="${p.mainImg}" alt="${p.name}">
+                        <div class="product-info">
+                            <span class="condition">${p.condition}</span>
+                            <span class="dept-tag"><i class="fa fa-map-marker-alt"></i> ${p.department || 'Ouest'}</span>
+                            <h3>${p.name}</h3>
+                            <div class="price">$${displayPrice}</div>
+                            <p style="font-size:12px; color:#666; margin-bottom:4px; display:flex; align-items:center;">
+                                <i class="fa fa-user" style="margin-right:4px;"></i> ${sellerDisplayName} 
+                            </p>
+                            <p style="font-size:12px; color:#666; margin-bottom:8px;">${p.address || ''}</p>
+                            ${p.boosted ? `<p style="font-size:11px; color:var(--success); margin-bottom:8px;"><i class="fa fa-eye"></i> Views: ${p.views || 0}</p>` : ''}
+                            <button onclick="ouvrirDetailsProduit(${p.id})" class="btn-orange btn-block">Voir détails & Catalogue</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function analizeRechèchAkFiltre() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const selectedDept = document.getElementById("filterDepartment").value;
+            const selectedCondition = document.getElementById("filterCondition").value;
+
+            let resultatFiltre = produits.filter(p => !p.sold);
+
+            if (selectedDept !== "") {
+                resultatFiltre = resultatFiltre.filter(p => (p.department || '').toLowerCase() === selectedDept.toLowerCase());
+            }
+            if (selectedCondition !== "") {
+                resultatFiltre = resultatFiltre.filter(p => (p.condition || '').toLowerCase() === selectedCondition.toLowerCase());
+            }
+
+            if (query === "") {
+                afficherProduits(resultatFiltre);
+                return;
+            }
+
+            let exactMatches = resultatFiltre.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
+            let similarMatches = resultatFiltre.filter(p => !exactMatches.includes(p));
+            similarMatches.sort(() => 0.5 - Math.random());
+
+            let listeFinale = [...exactMatches, ...similarMatches];
+            afficherProduits(listeFinale);
+        }
+
+        function ouvrirDetailsProduit(id) {
+            const p = produits.find(item => item.id === id);
+            if (!p) return;
+            
+            p.views = (p.views || 0) + 1;
+            localStorage.setItem('elevation_products', JSON.stringify(produits));
+
+            const modal = document.getElementById("productModal");
+            let sellerDisplayName = getSellerName(p.seller);
+            let displayPrice = (typeof p.price === 'number') ? p.price : parseFloat(p.price) || p.price;
+
+            let toutesImages = [p.mainImg, ...(p.extraImgs || [])];
+            let catalogThumbnailsHtml = toutesImages.map(img => `<img src="${img}" onclick="changerFotoKatalog('${img}')">`).join('');
+            
+            document.getElementById("modalProductDetails").innerHTML = `
+                <h2 style="color:var(--blue); margin-bottom:10px;">${p.name}</h2>
+                <div class="product-catalog-view">
+                    <div class="main-img-preview">
+                        <img id="katalogMainImg" src="${p.mainImg}" alt="${p.name}">
+                    </div>
+                    <div class="catalog-thumbnails">
+                        ${catalogThumbnailsHtml}
+                    </div>
+                </div>
+                <div style="margin-top:15px;">
+                    <p class="price">$${displayPrice}</p>
+                    <span class="condition">${p.condition}</span>
+                    <span class="dept-tag"><i class="fa fa-map-marker-alt"></i> ${p.department || 'Ouest'}</span>
+                    <p style="font-size:13px; color:#555; margin-top:5px;"><i class="fa fa-location-arrow"></i> ${p.address || ''}</p>
+                    <p style="margin: 15px 0; color:#444;">${p.desc}</p>
+                    <p style="font-size:13px; color:#222; font-weight:bold; margin-bottom:15px; display:flex; align-items:center;">
+                        <i class="fa fa-user-circle" style="margin-right:5px;"></i> Vendeur: ${sellerDisplayName} 
+                    </p>
+                    <button onclick="passerCommande('${p.seller}', '${p.name}', ${p.id})" class="btn-orange btn-block"><i class="fa fa-shopping-cart"></i> Passer la Commande / Ajouter au panier</button>
+                </div>
+            `;
+            modal.style.display = "block";
+        }
+
+        function changerFotoKatalog(url) {
+            document.getElementById("katalogMainImg").src = url;
+        }
+
+        function fermerModalProduit() {
+            document.getElementById("productModal").style.display = "none";
+        }
+
+        function montrerCustomAlert(titre, message) {
+            document.getElementById("alertTitle").innerText = titre;
+            document.getElementById("alertMessage").innerText = message;
+            document.getElementById("customAlertModal").style.display = "flex";
+        }
+
+        function fermerCustomAlert() {
+            document.getElementById("customAlertModal").style.display = "none";
+        }
+
+        function passerCommande(vendeurEmail, nomProduit, prodId) {
+            if (!utilisateurConnecte) {
+                alert("Vous devez être connecté pour passer une commande !");
+                fermerModalProduit();
+                ouvrirModalConnexion();
+                return;
+            }
+            if (utilisateurConnecte.status && utilisateurConnecte.status.toLowerCase() !== "actif") {
+                alert("Votre compte est inactif.");
+                return;
+            }
+            if (utilisateurConnecte.email === vendeurEmail) {
+                alert("Vous ne pouvez pas acheter votre propre produit !");
+                return;
+            }
+            fermerModalProduit();
+            
+            commandes.push({
+                buyer: utilisateurConnecte.email,
+                seller: vendeurEmail,
+                productName: nomProduit,
+                date: new Date().toLocaleDateString()
+            });
+            localStorage.setItem('elevation_purchases', JSON.stringify(commandes));
+
+            let msgId = 'msg_' + Date.now();
+            let premierMessage = `Bonjour, je suis intéressé par votre produit : "${nomProduit}". Je souhaite passer commande / l'ajouter au panier directement avec vous.`;
+            let nouvoMsg = {
+                action: "send_message",
+                id: msgId,
+                from: utilisateurConnecte.email,
+                to: vendeurEmail,
+                photo: "",
+                voice: "",
+                text: premierMessage,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                read: false
+            };
+            
+            messages.push(nouvoMsg);
+            localStorage.setItem('elevation_messages', JSON.stringify(messages));
+
+            if (GOOGLE_SHEET_WEB_URL !== "") {
+                fetch(GOOGLE_SHEET_WEB_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(nouvoMsg)
+                }).catch(err => console.log(err));
+            }
+
+            ouvrirBoiteMessages();
+            choisirContact(vendeurEmail);
+        }
+
+        let contactActuel = null;
+
+        function ouvrirBoiteMessages() {
+            if (!utilisateurConnecte) { ouvrirModalConnexion(); return; }
+            document.getElementById("feedSection").classList.add("hidden");
+            document.getElementById("postSection").classList.add("hidden");
+            document.getElementById("profileSection").classList.add("hidden");
+            document.getElementById("chatSection").classList.remove("hidden");
+            afficherListeContacts();
+        }
+
+        function retourAccueil() {
+            document.getElementById("chatSection").classList.add("hidden");
+            document.getElementById("postSection").classList.add("hidden");
+            document.getElementById("profileSection").classList.add("hidden");
+            document.getElementById("feedSection").classList.remove("hidden");
+            analizeRechèchAkFiltre();
+        }
+
+        function afficherListeContacts() {
+            const list = document.getElementById("contactsList");
+            if (!list) return;
+            list.innerHTML = "";
+            let contactsSet = new Set();
+            messages.forEach(m => {
+                let mId = m.id || (m.from+m.to+m.time+m.text);
+                if (deletedMessageIds.includes(mId)) return;
+                if (m.from === utilisateurConnecte.email) contactsSet.add(m.to);
+                if (m.to === utilisateurConnecte.email) contactsSet.add(m.from);
+            });
+
+            if (contactsSet.size === 0) {
+                list.innerHTML = `<p style="padding:15px; color:#777; font-size:13px;">Aucune conversation pour le moment.</p>`;
+                return;
+            }
+
+            contactsSet.forEach(email => {
+                let unreadCountFromContact = messages.filter(m => {
+                    let mId = m.id || (m.from+m.to+m.time+m.text);
+                    return m.from === email && m.to === utilisateurConnecte.email && !m.read && !deletedMessageIds.includes(mId);
+                }).length;
+                
+                let contactName = getSellerName(email);
+
+                list.innerHTML += `
+                    <div class="contact-item ${contactActuel === email ? 'active' : ''}" onclick="choisirContact('${email}')">
+                        <span style="display:flex; align-items:center;"><i class="fa fa-user-circle" style="margin-right:5px;"></i> ${contactName}</span>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            ${unreadCountFromContact > 0 ? `<span class="badge-unread-count">${unreadCountFromContact}</span>` : ''}
+                            <span onclick="supprimerContact(event, '${email}')" style="color:var(--danger); font-size:12px;"><i class="fa fa-trash"></i></span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function choisirContact(email) {
+            contactActuel = email;
+            
+            messages.forEach(m => {
+                let mId = m.id || (m.from+m.to+m.time+m.text);
+                if (m.from === email && m.to === utilisateurConnecte.email) {
+                    m.read = true;
+                }
+            });
+            localStorage.setItem('elevation_messages', JSON.stringify(messages));
+            
+            if (GOOGLE_SHEET_WEB_URL !== "") {
+                fetch(GOOGLE_SHEET_WEB_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "mark_read", reader: utilisateurConnecte.email, sender: email })
+                }).catch(err => console.log(err));
+            }
+
+            let contactName = getSellerName(email);
+
+            document.getElementById("chatHeader").innerHTML = `<span>Conversation avec : ${contactName}</span>`;
+            document.getElementById("chatInputArea").style.display = "flex";
+            afficherMessages(false);
+            afficherListeContacts();
+            mettreAJouNav();
+        }
+
+        function afficherMessages(isBackground = false) {
+            const msgContainer = document.getElementById("chatMessages");
+            if (!msgContainer) return;
+
+            const conversation = messages.filter(m => {
+                let mId = m.id || (m.from+m.to+m.time+m.text);
+                if (deletedMessageIds.includes(mId)) return false;
+                return (m.from === utilisateurConnecte.email && m.to === contactActuel) ||
+                       (m.from === contactActuel && m.to === utilisateurConnecte.email);
+            });
+
+            let htmlContent = "";
+            conversation.forEach((m) => {
+                let mId = m.id || (m.from+m.to+m.time+m.text);
+                let classe = m.from === utilisateurConnecte.email ? "sent" : "received";
+                
+                let tikochHtml = "";
+                if (m.from === utilisateurConnecte.email) {
+                    let tickColor = m.read ? "color:#0056b3;" : "color:#aaa;";
+                    tikochHtml = `<span style="font-size:11px; margin-left:4px; ${tickColor}" title="${m.read ? 'Lu' : 'Non lu'}"><i class="fa fa-check-double"></i></span>`;
+                }
+
+                let contentHtml = "";
+                if (m.text) contentHtml += `<div>${m.text}</div>`;
+                if (m.photo) contentHtml += `<div style="margin-top:5px;"><img src="${m.photo}" style="max-width:180px; border-radius:6px;"></div>`;
+                if (m.voice) contentHtml += `<div style="margin-top:5px;"><audio controls preload="none" src="${m.voice}" style="max-width:200px; height:35px;"></audio></div>`;
+
+                htmlContent += `
+                    <div class="message ${classe}">
+                        ${contentHtml}
+                        <div style="display:flex; justify-content:flex-end; align-items:center; gap:2px; margin-top:3px;">
+                            <span style="font-size:9px; opacity:0.6;">${m.time}</span>
+                            ${tikochHtml}
+                        </div>
+                        <span class="delete-msg-btn" onclick="supprimerMessage('${mId}')"><i class="fa fa-times" title="Supprimer"></i></span>
+                    </div>
+                `;
+            });
+
+            if (msgContainer.innerHTML !== htmlContent) {
+                let isAtBottom = msgContainer.scrollHeight - msgContainer.scrollTop <= msgContainer.clientHeight + 100;
+                msgContainer.innerHTML = htmlContent;
+                if (!isBackground || isAtBottom) {
+                    msgContainer.scrollTop = msgContainer.scrollHeight;
+                }
+            }
+        }
+
+        function envoyerMessage() {
+            const txtArea = document.getElementById("messageInput");
+            const text = txtArea.value.trim();
+            if (!text || !contactActuel) return;
+
+            let msgId = 'msg_' + Date.now();
+            let nouvoMsg = {
+                action: "send_message",
+                id: msgId,
+                from: utilisateurConnecte.email,
+                to: contactActuel,
+                photo: "",
+                voice: "",
+                text: text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                read: false
+            };
+
+            messages.push(nouvoMsg);
+            localStorage.setItem('elevation_messages', JSON.stringify(messages));
+
+            if (GOOGLE_SHEET_WEB_URL !== "") {
+                fetch(GOOGLE_SHEET_WEB_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(nouvoMsg)
+                }).catch(err => console.log(err));
+            }
+
+            txtArea.value = "";
+            afficherMessages(false);
+            afficherListeContacts();
+        }
+
+        function envoyerImageChat(input) {
+            if (!input.files || !input.files[0] || !contactActuel) return;
+            compresserImage(input.files[0], function(base64Img) {
+                let msgId = 'msg_' + Date.now();
+                let nouvoMsg = {
+                    action: "send_message",
+                    id: msgId,
+                    from: utilisateurConnecte.email,
+                    to: contactActuel,
+                    photo: base64Img,
+                    voice: "",
+                    text: "",
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    read: false
+                };
+                messages.push(nouvoMsg);
+                localStorage.setItem('elevation_messages', JSON.stringify(messages));
+
+                if (GOOGLE_SHEET_WEB_URL !== "") {
+                    fetch(GOOGLE_SHEET_WEB_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(nouvoMsg)
+                    }).catch(err => console.log(err));
+                }
+                afficherMessages(false);
+                afficherListeContacts();
+                input.value = "";
+            });
+        }
+
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        let voiceTimerInterval = null;
+        let voiceTimeLeft = 60;
+
+        function toggleVoiceRecording() {
+            const btn = document.getElementById("recordVoiceBtn");
+            const countdownEl = document.getElementById("voiceCountdown");
+
+            if (!isRecording) {
+                navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+                    mediaRecorder.onstop = () => {
+                        clearInterval(voiceTimerInterval);
+                        countdownEl.style.display = "none";
+                        
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const reader = new FileReader();
+                        reader.readAsDataURL(audioBlob);
+                        reader.onloadend = function () {
+                            let base64Audio = reader.result;
+                            let msgId = 'msg_' + Date.now();
+                            let nouvoMsg = {
+                                action: "send_message",
+                                id: msgId,
+                                from: utilisateurConnecte.email,
+                                to: contactActuel,
+                                photo: "",
+                                voice: base64Audio,
+                                text: "",
+                                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                                read: false
+                            };
+                            messages.push(nouvoMsg);
+                            localStorage.setItem('elevation_messages', JSON.stringify(messages));
+                            if (GOOGLE_SHEET_WEB_URL !== "") {
+                                fetch(GOOGLE_SHEET_WEB_URL, {
+                                    method: "POST",
+                                    mode: "no-cors",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify(nouvoMsg)
+                                }).catch(err => console.log(err));
+                            }
+                            afficherMessages(false);
+                            afficherListeContacts();
+                        };
+                    };
+                    
+                    mediaRecorder.start();
+                    isRecording = true;
+                    btn.style.color = "var(--danger)";
+                    btn.innerHTML = `<i class="fa fa-stop"></i>`;
+
+                    voiceTimeLeft = 60;
+                    countdownEl.style.display = "inline";
+                    countdownEl.innerText = "01:00";
+
+                    voiceTimerInterval = setInterval(() => {
+                        voiceTimeLeft--;
+                        let mins = Math.floor(voiceTimeLeft / 60).toString().padStart(2, '0');
+                        let secs = (voiceTimeLeft % 60).toString().padStart(2, '0');
+                        countdownEl.innerText = `${mins}:${secs}`;
+
+                        if (voiceTimeLeft <= 0) {
+                            clearInterval(voiceTimerInterval);
+                            if (isRecording && mediaRecorder && mediaRecorder.state === "recording") {
+                                mediaRecorder.stop();
+                                isRecording = false;
+                                btn.style.color = "";
+                                btn.innerHTML = `<i class="fa fa-microphone"></i>`;
+                            }
+                        }
+                    }, 1000);
+
+                }).catch(err => alert("Impossible d'accéder au microphone."));
+            } else {
+                if (mediaRecorder && mediaRecorder.state === "recording") {
+                    mediaRecorder.stop();
+                }
+                isRecording = false;
+                btn.style.color = "";
+                btn.innerHTML = `<i class="fa fa-microphone"></i>`;
+                clearInterval(voiceTimerInterval);
+                countdownEl.style.display = "none";
+            }
+        }
+
+        function supprimerMessage(msgId) {
+            if (confirm("Voulez-vous supprimer ce message ?")) {
+                if (!deletedMessageIds.includes(msgId)) {
+                    deletedMessageIds.push(msgId);
+                    localStorage.setItem('elevation_deleted_msgs', JSON.stringify(deletedMessageIds));
+                }
+                afficherMessages(false);
+            }
+        }
+
+        function supprimerContact(e, email) {
+            e.stopPropagation();
+            if (confirm(`Supprimer cette conversation ?`)) {
+                messages.forEach(m => {
+                    if (m.from === email || m.to === email) {
+                        let mId = m.id || (m.from+m.to+m.time+m.text);
+                        if (!deletedMessageIds.includes(mId)) {
+                            deletedMessageIds.push(mId);
+                        }
+                    }
+                });
+                localStorage.setItem('elevation_deleted_msgs', JSON.stringify(deletedMessageIds));
+
+                if (contactActuel === email) {
+                    contactActuel = null;
+                    document.getElementById("chatHeader").innerHTML = "Sélectionnez une conversation";
+                    document.getElementById("chatInputArea").style.display = "none";
+                    document.getElementById("chatMessages").innerHTML = "";
+                }
+                afficherListeContacts();
+                mettreAJouNav();
+            }
+        }
+
+        function ouvrirProfil() {
+            if (!utilisateurConnecte) { ouvrirModalConnexion(); return; }
+
+            document.getElementById("feedSection").classList.add("hidden");
+            document.getElementById("chatSection").classList.add("hidden");
+            document.getElementById("postSection").classList.add("hidden");
+            document.getElementById("profileSection").classList.remove("hidden");
+
+            let statusStyle = (utilisateurConnecte.status && utilisateurConnecte.status.toLowerCase() !== "actif") ? "color:var(--danger); font-weight:bold;" : "color:green; font-weight:bold;";
+
+            document.getElementById("userInfoBox").innerHTML = `
+                <p><b>Nom Complet :</b> ${utilisateurConnecte.name || 'Agent Elevation'}</p>
+                <p><b>E-mail :</b> ${utilisateurConnecte.email}</p>
+                <p><b>Région :</b> ${utilisateurConnecte.department || 'Ouest'}</p>
+                <p><b>Statut du Compte :</b> <span style="${statusStyle}">${utilisateurConnecte.status || 'actif'}</span></p>
+                <p><b>Dernière Connexion :</b> ${utilisateurConnecte.lastLogin || new Date().toLocaleString()}</p>
+            `;
+
+            const favGrid = document.getElementById("myFavoritesGrid");
+            favGrid.innerHTML = "";
+            let favProducts = produits.filter(p => favorisIds.includes(p.id) && !p.sold);
+
+            if (favProducts.length === 0) {
+                favGrid.innerHTML = `<p style="color:#777; font-size:14px;">Aucun produit dans vos favoris pour le moment.</p>`;
+            } else {
+                favProducts.forEach(p => {
+                    let displayPrice = (typeof p.price === 'number') ? p.price : parseFloat(p.price) || p.price;
+                    favGrid.innerHTML += `
+                        <div class="product-card">
+                            <button class="favorite-icon-btn active" onclick="basculerFavori(event, ${p.id})" title="Retirer des favoris">
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                            <img src="${p.mainImg}" alt="${p.name}">
+                            <div class="product-info">
+                                <h3>${p.name}</h3>
+                                <div class="price">$${displayPrice}</div>
+                                <div style="display:flex; gap:5px; margin-top:8px;">
+                                    <button onclick="passerCommande('${p.seller}', '${p.name}', ${p.id})" class="btn-orange" style="font-size:11px; flex:1;"><i class="fa fa-shopping-cart"></i> Passer Commande</button>
+                                    <button onclick="ouvrirDetailsProduit(${p.id})" class="btn-blue" style="font-size:11px;">Voir</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const myGrid = document.getElementById("myProductsGrid");
+            myGrid.innerHTML = "";
+            let myProducts = produits.filter(p => p.seller === utilisateurConnecte.email);
+
+            if (myProducts.length === 0) {
+                myGrid.innerHTML = `<p style="color:#777; font-size:14px;">Vous n'avez publié aucun produit pour le moment.</p>`;
+            } else {
+                myProducts.forEach(p => {
+                    let displayPrice = (typeof p.price === 'number') ? p.price : parseFloat(p.price) || p.price;
+                    myGrid.innerHTML += `
+                        <div class="product-card" style="border: ${p.sold ? '2px solid var(--danger)' : '1px solid var(--border-color)'};">
+                            ${p.sold ? `<span class="badge-tag" style="background:var(--danger);">Vendu</span>` : ''}
+                            <img src="${p.mainImg}" alt="${p.name}">
+                            <div class="product-info">
+                                <h3>${p.name}</h3>
+                                <div class="price">$${displayPrice}</div>
+                                <p style="font-size:11px; color:#555; margin-bottom:5px;">Statut Boost: <b>${p.boostStatus || 'normal'}</b></p>
+                                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
+                                    <button onclick="ouvrirFormulaireModification(${p.id})" class="btn-blue" style="font-size:11px; flex:1;"><i class="fa fa-edit"></i> Modifier</button>
+                                    <button onclick="ouvrirModalBoost(${p.id})" class="btn-orange" style="font-size:11px; flex:1;"><i class="fa fa-bolt"></i> Booster</button>
+                                </div>
+                                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
+                                    <button onclick="ouvrirModalProlonger(${p.id})" class="btn-blue" style="font-size:11px; flex:1; background:#17a2b8;"><i class="fa fa-clock"></i> Prolonger</button>
+                                </div>
+                                <div style="display:flex; gap:5px;">
+                                    <button onclick="changerStatutVendu(${p.id})" class="btn-success" style="font-size:11px; flex:1;">${p.sold ? 'Disponible' : 'Marquer Vendu'}</button>
+                                    <button onclick="supprimerMonProduit(${p.id})" class="btn-secondary" style="background-color:var(--danger); font-size:11px;"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            const purchasesBox = document.getElementById("myPurchasesList");
+            let myPurchases = commandes.filter(k => k.buyer === utilisateurConnecte.email);
+            if (myPurchases.length === 0) {
+                purchasesBox.innerHTML = `<p style="color:#777; font-size:14px;">Aucun voir suivi colis enregistré pour le moment.</p>`;
+            } else {
+                purchasesBox.innerHTML = myPurchases.map(k => {
+                    let sellerName = getSellerName(k.seller);
+                    return `<p style="padding:6px 0; border-bottom:1px solid #eee; font-size:14px;"><i class="fa fa-shopping-bag" style="color:var(--orange);"></i> Colis pour <b>${k.productName}</b> (Vendeur : ${sellerName}) - Date : ${k.date}</p>`;
+                }).join('');
+            }
+        }
+
+        function ouvrirModalBoost(productId) {
+            if (!utilisateurConnecte) { ouvrirModalConnexion(); return; }
+            document.getElementById("boostProductId").value = productId;
+            document.getElementById("boostEmail").value = utilisateurConnecte.email;
+            document.getElementById("boostNomComplet").value = utilisateurConnecte.name || "";
+            document.getElementById("boostModal").style.display = "block";
+        }
+
+        function fermerModalBoost() {
+            document.getElementById("boostModal").style.display = "none";
+        }
+
+        function ouvrirModalProlonger(productId) {
+            if (!utilisateurConnecte) { ouvrirModalConnexion(); return; }
+            document.getElementById("extendProductId").value = productId;
+            document.getElementById("extendBoostModal").style.display = "block";
+        }
+
+        function fermerModalProlonger() {
+            document.getElementById("extendBoostModal").style.display = "none";
+        }
+
+        function calculerPorteeAutomatique() {
+            let gouds = parseInt(document.getElementById("boostGoudsInput").value) || 0;
+            document.getElementById("boostEstimationResult").innerText = `Pour ${gouds} GDS -> Investissement publicitaire validé`;
+        }
+
+        function soumettreBoostForm(e) {
+            e.preventDefault();
+            const productId = document.getElementById("boostProductId").value;
+            const nomComplet = document.getElementById("boostNomComplet").value;
+            const email = document.getElementById("boostEmail").value;
+            const jours = parseInt(document.getElementById("boostJour").value) || 5;
+            const investir = document.getElementById("boostGoudsInput").value;
+            const department = document.getElementById("boostDepartment").value;
+            const idTransaction = document.getElementById("boostRef").value;
+
+            let p = produits.find(item => item.id == productId);
+            if (p) {
+                p.boostStatus = "An atant";
+                p.boostDays = jours;
+                p.boostDept = department;
+                localStorage.setItem('elevation_products', JSON.stringify(produits));
+            }
+
+            let boostData = {
+                action: "boost_request",
+                nomComplet: nomComplet,
+                email: email,
+                quantiteJourBouste: jours,
+                investir: investir,
+                departement: department,
+                viewsEnTempsReel: p ? (p.views || 0) : 0,
+                idTransaction: idTransaction,
+                statuts: "An atant",
+                prolongerNombreDeJour: "",
+                nouveauTransaction: "",
+                nouvelStatuts: "",
+                productId: productId
+            };
+
+            if (GOOGLE_SHEET_BOOST_URL !== "") {
+                fetch(GOOGLE_SHEET_BOOST_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(boostData)
+                }).catch(err => console.log(err));
+            }
+
+            fermerModalBoost();
+            montrerCustomAlert("Demande Envoyée (An atant)", "Votre demande de boost est en attente de vérification par l'administrateur dans le Google Sheet.");
+            ouvrirProfil();
+        }
+
+        function soumettreProlongerBoost(e) {
+            e.preventDefault();
+            const productId = document.getElementById("extendProductId").value;
+            const joursSup = document.getElementById("extendDays").value;
+            const refSup = document.getElementById("extendRef").value;
+
+            let p = produits.find(item => item.id == productId);
+            if (p) {
+                p.boostStatus = "En attente prolongation";
+                localStorage.setItem('elevation_products', JSON.stringify(produits));
+            }
+
+            let extendData = {
+                action: "extend_boost",
+                productId: productId,
+                prolongerNombreDeJour: joursSup,
+                nouveauTransaction: refSup,
+                statuts: "En attente prolongation"
+            };
+
+            if (GOOGLE_SHEET_BOOST_URL !== "") {
+                fetch(GOOGLE_SHEET_BOOST_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(extendData)
+                }).catch(err => console.log(err));
+            }
+
+            fermerModalProlonger();
+            montrerCustomAlert("Prolongation Envoyée", "Votre demande de prolongation a été transmise.");
+            ouvrirProfil();
+        }
+
+        function verifierEtAfficherPostForm() {
+            if (!utilisateurConnecte) { alert("Veuillez vous connecter avant de publier un produit."); ouvrirModalConnexion(); return; }
+            if (utilisateurConnecte.status && utilisateurConnecte.status.toLowerCase() !== "actif") {
+                alert("Votre compte est inactif.");
+                return;
+            }
+            document.getElementById("editProductId").value = "";
+            document.getElementById("formPostTitle").innerText = "Publier ou Modifier un Produit";
+            document.getElementById("submitProductBtn").innerText = "Publier le Produit";
+            document.getElementById("productForm").reset();
+            
+            document.getElementById("feedSection").classList.add("hidden");
+            document.getElementById("chatSection").classList.add("hidden");
+            document.getElementById("profileSection").classList.add("hidden");
+            document.getElementById("postSection").classList.remove("hidden");
+        }
+
+        function ouvrirFormulaireModification(id) {
+            let p = produits.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById("editProductId").value = p.id;
+            document.getElementById("formPostTitle").innerText = "Modifier le Produit";
+            document.getElementById("submitProductBtn").innerText = "Mettre à jour le Produit";
+
+            document.getElementById("prodName").value = p.name;
+            document.getElementById("prodPrice").value = p.price;
+            document.getElementById("prodCondition").value = p.condition;
+            document.getElementById("prodAddress").value = p.address;
+            document.getElementById("prodDepartment").value = p.department || 'Ouest';
+            document.getElementById("prodDesc").value = p.desc;
+
+            document.getElementById("feedSection").classList.add("hidden");
+            document.getElementById("chatSection").classList.add("hidden");
+            document.getElementById("profileSection").classList.add("hidden");
+            document.getElementById("postSection").classList.remove("hidden");
+        }
+
+        function compresserImage(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    const maxDim = 600;
+
+                    if (width > height && width > maxDim) {
+                        height *= maxDim / width;
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width *= maxDim / height;
+                        height = maxDim;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.6));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function soumettreProduit(e) {
+            e.preventDefault();
+            if (utilisateurConnecte.status && utilisateurConnecte.status.toLowerCase() !== "actif") {
+                alert("Compte inactif.");
+                return;
+            }
+            const editId = document.getElementById("editProductId").value;
+            const mainFile = document.getElementById("prodMainImgFile").files[0];
+            const extraFiles = document.getElementById("prodExtraImgFiles").files;
+
+            if (extraFiles.length > 4) {
+                alert("Ou pa ka mete plis pase 4 foto siplemantè! (Maksimòm 5 foto total pou chak pwodui).");
+                return;
+            }
+
+            let dept = document.getElementById("prodDepartment").value;
+            let name = document.getElementById("prodName").value;
+            let priceRaw = document.getElementById("prodPrice").value;
+            
+            // Asire w ke pri a rete egzakteman sa itilizatè a antre a (pa gen okenn chanjman otomatik)
+            let price = isNaN(priceRaw) ? priceRaw : Number(priceRaw);
+            
+            let condition = document.getElementById("prodCondition").value;
+            let address = document.getElementById("prodAddress").value;
+            let desc = document.getElementById("prodDesc").value;
+
+            if (editId) {
+                let p = produits.find(item => item.id == editId);
+                if (p) {
+                    p.name = name;
+                    p.price = price; // Pri a rete egzak
+                    p.condition = condition;
+                    p.address = address;
+                    p.department = dept;
+                    p.desc = desc;
+
+                    if (mainFile) {
+                        compresserImage(mainFile, function(mainImgBase64) {
+                            p.mainImg = mainImgBase64;
+                            traiterImagesSupplementairesEtSauvegarder(p, extraFiles, produits);
+                        });
+                    } else {
+                        traiterImagesSupplementairesEtSauvegarder(p, extraFiles, produits);
+                    }
+                }
+            } else {
+                if (!mainFile) { alert("Veuillez choisir une image principale !"); return; }
+
+                compresserImage(mainFile, function(mainImgBase64) {
+                    let extraImgsBase64 = [];
+                    if (extraFiles.length === 0) {
+                        enregistrerProduitFinal(mainImgBase64, [], dept, name, price, condition, address, desc);
+                    } else {
+                        let processedFiles = 0;
+                        Array.from(extraFiles).forEach((file) => {
+                            compresserImage(file, function(extraBase64) {
+                                extraImgsBase64.push(extraBase64);
+                                processedFiles++;
+                                if (processedFiles === extraFiles.length) {
+                                    enregistrerProduitFinal(mainImgBase64, extraImgsBase64, dept, name, price, condition, address, desc);
+                                }
+                            });
+                        });
+                    }
+                });
+            }
+        }
+
+        function traiterImagesSupplementairesEtSauvegarder(p, extraFiles, liste) {
+            if (extraFiles.length > 0) {
+                if (extraFiles.length > 4) {
+                    alert("Maksimòm 4 foto siplemantè sèlman.");
+                    return;
+                }
+                let extraImgsBase64 = [];
+                let processed = 0;
+                Array.from(extraFiles).forEach(file => {
+                    compresserImage(file, function(extraBase64) {
+                        extraImgsBase64.push(extraBase64);
+                        processed++;
+                        if (processed === extraFiles.length) {
+                            p.extraImgs = extraImgsBase64;
+                            sauvegarderEtRetourner(liste, "Produit mis à jour avec succès !");
+                        }
+                    });
+                });
+            } else {
+                sauvegarderEtRetourner(liste, "Produit mis à jour avec succès !");
+            }
+        }
+
+        function enregistrerProduitFinal(mainImg, extraImgs, dept, name, price, condition, address, desc) {
+            const nouveauProduit = {
+                action: "add_product",
+                id: Date.now(),
+                name: name,
+                price: price, // Pri moun nan antre a anrejistre kòm li ye a
+                condition: condition,
+                address: address,
+                department: dept,
+                desc: desc,
+                mainImg: mainImg,
+                extraImgs: extraImgs,
+                seller: utilisateurConnecte.email,
+                boosted: false,
+                boostStatus: "normal",
+                views: 0,
+                sold: false
+            };
+
+            if (GOOGLE_SHEET_WEB_URL !== "") {
+                fetch(GOOGLE_SHEET_WEB_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(nouveauProduit)
+                }).catch(err => console.log(err));
+            }
+
+            produits.unshift(nouveauProduit);
+            sauvegarderEtRetourner(produits, "Produit publié avec succès !");
+        }
+
+        function sauvegarderEtRetourner(liste, message) {
+            localStorage.setItem('elevation_products', JSON.stringify(liste));
+            montrerCustomAlert("Succès", message);
+            document.getElementById("productForm").reset();
+            retourAccueil();
+        }
+
+        function changerStatutVendu(id) {
+            let p = produits.find(item => item.id === id);
+            if (p) {
+                p.sold = !p.sold;
+                localStorage.setItem('elevation_products', JSON.stringify(produits));
+                ouvrirProfil();
+            }
+        }
+
+        function supprimerMonProduit(id) {
+            if (confirm("Voulez-vous vraiment supprimer ce produit ?")) {
+                produits = produits.filter(item => item.id !== id);
+                localStorage.setItem('elevation_products', JSON.stringify(produits));
+                ouvrirProfil();
+            }
+        }
+
+        let estEnregistrement = false;
+
+        function ouvrirModalConnexion() {
+            document.getElementById("loginRegisterContainer").classList.remove("hidden");
+            document.getElementById("forgotPasswordContainer").classList.add("hidden");
+            document.getElementById("authModal").style.display = "block";
+        }
+        function fermerModalConnexion() { document.getElementById("authModal").style.display = "none"; }
+
+        function basculerVersOubliModal() {
+            document.getElementById("loginRegisterContainer").classList.add("hidden");
+            document.getElementById("forgotPasswordContainer").classList.remove("hidden");
+        }
+
+        function retounenNanKoneksyon() {
+            document.getElementById("forgotPasswordContainer").classList.add("hidden");
+            document.getElementById("loginRegisterContainer").classList.remove("hidden");
+        }
+
+        function soumettreRecuperationMotDePasse() {
+            const nameInput = document.getElementById("forgotNameInput").value.trim();
+            const emailInput = document.getElementById("forgotEmailInput").value.trim();
+            const memoryInput = document.getElementById("forgotMemoryInput").value.trim();
+            const newPassword = document.getElementById("newPasswordInput").value.trim();
+
+            if (!nameInput || !emailInput || !memoryInput || !newPassword) {
+                alert("Veuillez remplir tous les champs de récupération.");
+                return;
+            }
+
+            const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+            if (!passwordRegex.test(newPassword)) {
+                alert("Le mot de passe doit contenir au moins 6 caractères, une lettre majuscule et un chiffre.");
+                return;
+            }
+
+            let userFound = toutUtilisateursDb.find(u => u.email.toLowerCase() === emailInput.toLowerCase() && u.name.toLowerCase() === nameInput.toLowerCase());
+            if (!userFound) {
+                alert("Nom ou e-mail incorrect dans la base de données.");
+                return;
+            }
+
+            userFound.password = newPassword;
+            localStorage.setItem('elevation_users_db', JSON.stringify(toutUtilisateursDb));
+            montrerCustomAlert("Succès", "Mot de passe modifié avec succès !");
+            retounenNanKoneksyon();
+        }
+
+        function changerFormAuth() {
+            estEnregistrement = !estEnregistrement;
+            document.getElementById("authTitle").innerText = estEnregistrement ? "Créer un Compte" : "Connexion sur Elevation Market";
+            document.getElementById("authSubmitBtn").innerText = estEnregistrement ? "S'inscrire" : "Se Connecter";
+            document.getElementById("nameGroup").style.display = estEnregistrement ? "block" : "none";
+            document.getElementById("deptGroup").style.display = estEnregistrement ? "block" : "none";
+            document.getElementById("confirmPasswordGroup").style.display = estEnregistrement ? "block" : "none";
+            document.getElementById("forgotPasswordLinkBox").style.display = estEnregistrement ? "none" : "block";
+            document.getElementById("switchAuthText").innerText = estEnregistrement ? "Déjà un compte ? Se connecter" : "Pas de compte ? Créer un compte";
+        }
+
+        function gererConnexion(e) {
+            e.preventDefault();
+            const email = document.getElementById("authEmail").value;
+            const password = document.getElementById("authPassword").value;
+            const name = document.getElementById("authName").value;
+            const department = document.getElementById("authDepartment").value;
+            let dateActuelle = new Date().toLocaleString();
+
+            if (estEnregistrement) {
+                const confirmPassword = document.getElementById("authConfirmPassword").value;
+                if (password !== confirmPassword) {
+                    alert("Les mots de passe ne correspondent pas !");
+                    return;
+                }
+
+                const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+                if (!passwordRegex.test(password)) {
+                    alert("Le mot de passe doit contenir au moins 6 caractères, une lettre majuscule et un chiffre.");
+                    return;
+                }
+
+                let existe = toutUtilisateursDb.find(u => u.email === email);
+                if (existe) { alert("Cet e-mail est déjà utilisé !"); return; }
+                
+                let userId = 'usr_' + Date.now();
+                let nouveauCompte = { id: userId, email, password, name: name || "Utilisateur", department: department || "Ouest", status: "actif", role: "user", lastLogin: dateActuelle };
+                toutUtilisateursDb.push(nouveauCompte);
+                localStorage.setItem('elevation_users_db', JSON.stringify(toutUtilisateursDb));
+
+                utilisateurConnecte = nouveauCompte;
+                montrerCustomAlert("Succès", "Compte créé avec succès.");
+            } else {
+                let utilisateur = toutUtilisateursDb.find(u => u.email === email && u.password === password);
+                if (!utilisateur) { alert("E-mail ou mot de passe incorrect !"); return; }
+                
+                utilisateur.lastLogin = dateActuelle;
+                utilisateurConnecte = utilisateur;
+                localStorage.setItem('elevation_users_db', JSON.stringify(toutUtilisateursDb));
+            }
+
+            localStorage.setItem('elevation_user', JSON.stringify(utilisateurConnecte));
+            fermerModalConnexion();
+            mettreAJouNav();
+            retourAccueil();
+        }
+
+        function deconnecter() {
+            localStorage.removeItem('elevation_user');
+            utilisateurConnecte = null;
+            mettreAJouNav();
+            retourAccueil();
+        }
+    </script>
+</body>
+</html>
